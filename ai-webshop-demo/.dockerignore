@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+.env*
+!**/.env.example
+.git
+.claude
+.cursor
+.agents
+_ralph/
+ralph/
+_work/
+**/.DS_Store
+**/*.log
+.fly/

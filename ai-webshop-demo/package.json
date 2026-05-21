@@ -1,0 +1,41 @@
+{
+  "name": "webshop-demo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "webshop-with-ai",
+    "webshop-mcp-app",
+    "webshop-mcp-text"
+  ],
+  "scripts": {
+    "start": "node server.ts",
+    "build": "npm run build --workspaces --if-present",
+    "deploy": "fly deploy",
+    "typecheck": "npm run typecheck:root && npm run typecheck:workspaces",
+    "typecheck:root": "tsc --noEmit",
+    "typecheck:workspaces": "npm run typecheck --workspaces --if-present",
+    "test": "npm run typecheck && vitest run",
+    "sandcastle": "node .sandcastle/main.ts"
+  },
+  "dependencies": {
+    "@ai-hero/sandcastle": "^0.4.8",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.4"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-arm64-gnu": "^4.60.2",
+    "@rollup/rollup-linux-x64-gnu": "^4.60.2",
+    "@tailwindcss/oxide-linux-arm64-gnu": "^4.2.2",
+    "@tailwindcss/oxide-linux-x64-gnu": "^4.2.2",
+    "lightningcss-linux-arm64-gnu": "^1.32.0",
+    "lightningcss-linux-x64-gnu": "^1.32.0"
+  }
+}

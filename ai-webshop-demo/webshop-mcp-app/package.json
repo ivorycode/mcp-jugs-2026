@@ -1,0 +1,45 @@
+{
+  "name": "webshop-mcp-app",
+  "version": "1.0.0",
+  "description": "Transgourmet webshop MCP app",
+  "main": "server.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "cross-env INPUT=search-ui.html vite build && cross-env INPUT=cart-ui.html vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "watch": "cross-env INPUT=search-ui.html vite build --watch",
+    "watch:cart": "cross-env INPUT=cart-ui.html vite build --watch",
+    "start": "cross-env PORT=3034 node main.ts",
+    "serve": "cross-env PORT=3034 node main.ts",
+    "serve:stdio": "node main.ts --stdio",
+    "dev": "cross-env NODE_ENV=development PORT=3034 concurrently \"npm run watch\" \"npm run watch:cart\" \"node --watch main.ts\"",
+    "dev:stdio": "cross-env NODE_ENV=development concurrently \"npm run watch\" \"npm run watch:cart\" \"node --watch main.ts --stdio\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.2.2",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.1",
+    "vite-plugin-singlefile": "^2.3.2"
+  }
+}
